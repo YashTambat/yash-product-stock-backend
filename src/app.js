@@ -4,7 +4,7 @@ const cors = require("cors");
 const productRoutes = require("./routes/product.routes");
 const stockRoutes = require("./routes/stock.routes");
 const errorHandler = require("./middlewares/error.middleware");
-
+const healthRoutes = require("./routes/health.routes");
 const app = express();
 app.use(
   cors({
@@ -16,7 +16,7 @@ app.use(
     credentials: true,
   })
 );
-
+app.use("/api", healthRoutes);
 app.use(express.json());
 app.use(morgan("dev"));
 
