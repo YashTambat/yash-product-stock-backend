@@ -8,9 +8,12 @@ const errorHandler = require("./middlewares/error.middleware");
 const app = express();
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: [
+      "http://localhost:3000",
+      "https://yash-product-stock-frontend.vercel.app"
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true
+    credentials: true,
   })
 );
 
